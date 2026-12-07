@@ -303,6 +303,11 @@ export default function McpPanel({ onClose }: Props): JSX.Element {
                       {server.id === MCP_ROBLOX_ID && (
                         <small className="mcp-item-detail">{MCP_ROBLOX_HINT}</small>
                       )}
+                      {server.builtin && (
+                        <small className="mcp-item-detail">
+                          Embutido no PXGG. Podes ativar ou desativar, mas não editar.
+                        </small>
+                      )}
                       <div className="mcp-item-actions">
                         <label className="mcp-switch">
                           <input
@@ -316,25 +321,29 @@ export default function McpPanel({ onClose }: Props): JSX.Element {
                           />
                           <span>Ativo</span>
                         </label>
-                        <button
-                          className="custom-provider-action"
-                          type="button"
-                          title="Editar"
-                          onClick={() => editServer(server)}
-                        >
-                          <IconEdit size={13} />
-                        </button>
-                        <button
-                          className="custom-provider-action danger"
-                          type="button"
-                          title="Remover"
-                          disabled={busy === server.id}
-                          onClick={() =>
-                            void run(server.id, () => window.oc.mcp.remove(server.id), 'Servidor removido.')
-                          }
-                        >
-                          <IconTrash size={13} />
-                        </button>
+                        {!server.builtin && (
+                          <>
+                            <button
+                              className="custom-provider-action"
+                              type="button"
+                              title="Editar"
+                              onClick={() => editServer(server)}
+                            >
+                              <IconEdit size={13} />
+                            </button>
+                            <button
+                              className="custom-provider-action danger"
+                              type="button"
+                              title="Remover"
+                              disabled={busy === server.id}
+                              onClick={() =>
+                                void run(server.id, () => window.oc.mcp.remove(server.id), 'Servidor removido.')
+                              }
+                            >
+                              <IconTrash size={13} />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}

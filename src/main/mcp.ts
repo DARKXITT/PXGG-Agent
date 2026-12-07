@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { server } from './server'
 import { appendRotatingLog } from './logFile'
 import {
+  mcpBuiltinServers,
   mergeEngineMcpServers,
   mcpCatalogEntry,
   mcpServerFromCatalog,
@@ -40,7 +41,43 @@ interface McpStore {
   knownIds: string[]
 }
 
+/** Caminhos dos servidores embutidos (funciona em dev e na app empacotada). */
+function builtinPaths(): { nodePath: string; visionScript: string; outputDir: string } {
+  const file = 'pxgg-vision-mcp.mjs'
+  const candidates = [
+    join(process.resourcesPath, 'resources', file),
+    join(app.getAppPath(), 'resources', file)
+  ]
+  return {
+    // O próprio executável da app corre o script como Node (ELECTRON_RUN_AS_NODE).
+    nodePath: process.execPath,
+    visionScript: candidates.find((candidate) => existsSync(candidate)) ?? candidates[1],
+    outputDir: join(app.getPath('userData'), 'browser-output')
+  }
+}
+
+/**
+ * Junta os servidores embutidos à lista guardada. A definição (comando, caminhos)
+ * vem sempre do código; só o estado ativo fica com a escolha do utilizador.
+ */
+function withBuiltinServers(store: McpStore): McpStore {
+  const builtins = mcpBuiltinServers(builtinPaths())
+  const servers = [...store.servers]
+  for (const definition of builtins) {
+    const index = servers.findIndex((item) => item.id === definition.id)
+    const current = index >= 0 ? servers[index] : undefined
+    const merged = { ...definition, enabled: current?.enabled ?? true, updatedAt: current?.updatedAt ?? Date.now() }
+    if (index >= 0) servers[index] = merged
+    else servers.push(merged)
+  }
+  return { servers, knownIds: store.knownIds }
+}
+
 function readStore(): McpStore {
+  return withBuiltinServers(readStoreFile())
+}
+
+function readStoreFile(): McpStore {
   const file = storeFile()
   if (!existsSync(file)) return { servers: [], knownIds: [] }
   try {
@@ -150,10 +187,13 @@ export async function saveMcpServer(input: unknown): Promise<McpServerState[]> {
   const store = readStore()
   const server = normalizeMcpServer(input)
   if (!server.id) throw new Error('Dá um nome ao servidor (letras, números e hífenes).')
+  if (store.servers.some((item) => item.id === server.id && item.builtin)) {
+    throw new Error('Este servidor é embutido: pode ser ativado ou desativado, mas não editado.')
+  }
   const problem = validateMcpServer(server)
   if (problem) throw new Error(problem)
   server.updatedAt = Date.now()
-  server.builtin = store.servers.find((item) => item.id === server.id)?.builtin ?? false
+  server.builtin = false
   writeStore({
     servers: upsert(store.servers, server),
     knownIds: [...store.knownIds, server.id]
@@ -165,6 +205,9 @@ export async function saveMcpServer(input: unknown): Promise<McpServerState[]> {
 export async function removeMcpServer(id: string): Promise<McpServerState[]> {
   const clean = normalizeMcpServer({ id }).id
   const store = readStore()
+  if (store.servers.some((item) => item.id === clean && item.builtin)) {
+    throw new Error('Este servidor é embutido e não pode ser removido; desativa-o se não o quiseres usar.')
+  }
   writeStore({
     servers: store.servers.filter((item) => item.id !== clean),
     knownIds: [...store.knownIds, clean]

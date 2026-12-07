@@ -114,17 +114,6 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     docs: 'https://github.com/modelcontextprotocol/servers'
   },
   {
-    id: 'playwright',
-    name: 'Playwright',
-    category: 'Utilidades',
-    summary: 'Automatiza um navegador: clicar, navegar e ler páginas.',
-    detail:
-      'Servidor oficial da Microsoft para automação de browsers. Útil para testar sites criados pelo agente.',
-    transport: 'local',
-    command: ['npx', '-y', '@playwright/mcp@latest'],
-    docs: 'https://github.com/microsoft/playwright-mcp'
-  },
-  {
     id: 'context7',
     name: 'Context7',
     category: 'Utilidades',
@@ -249,6 +238,54 @@ export function validateMcpServer(server: McpServerInfo): string | null {
 
 export function mcpCatalogEntry(id: string): McpCatalogEntry | undefined {
   return MCP_CATALOG.find((entry) => entry.id === id)
+}
+
+export const MCP_BROWSER_ID = 'pxgg-browser'
+export const MCP_VISION_ID = 'pxgg-vision'
+
+/**
+ * Servidores que a app instala e mantém sempre: navegador (Playwright, para
+ * abrir e testar páginas) e visão (para o agente "ver" os screenshots).
+ * Não são editáveis; só se podem ativar ou desativar.
+ */
+export function mcpBuiltinServers(paths: {
+  nodePath: string
+  visionScript: string
+  outputDir: string
+}): McpServerInfo[] {
+  return [
+    normalizeMcpServer({
+      id: MCP_BROWSER_ID,
+      name: 'Navegador',
+      transport: 'local',
+      // msedge vem instalado no Windows; headless para não abrir janelas ao agente.
+      // "omit" evita mandar a imagem ao modelo de texto: o caminho do ficheiro
+      // fica na resposta e o servidor de visão trata da leitura.
+      command: [
+        'npx',
+        '-y',
+        '@playwright/mcp@latest',
+        '--browser',
+        'msedge',
+        '--headless',
+        '--image-responses',
+        'omit',
+        '--output-dir',
+        paths.outputDir
+      ],
+      enabled: true,
+      builtin: true
+    }),
+    normalizeMcpServer({
+      id: MCP_VISION_ID,
+      name: 'Visão',
+      transport: 'local',
+      command: [paths.nodePath, paths.visionScript],
+      env: { ELECTRON_RUN_AS_NODE: '1', PXGG_BROWSER_DIR: paths.outputDir },
+      enabled: true,
+      builtin: true
+    })
+  ]
 }
 
 export function mcpServerFromCatalog(entry: McpCatalogEntry, env: Record<string, string> = {}): McpServerInfo {

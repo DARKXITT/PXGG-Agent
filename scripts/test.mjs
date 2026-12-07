@@ -279,6 +279,11 @@ ok(
   const robloxEntry = mcp.mcpCatalogEntry(mcp.MCP_ROBLOX_ID)
   ok(robloxEntry.command.join(' ').includes('@chrrxs/robloxstudio-mcp'), 'Roblox usa o servidor oficial da comunidade')
   ok(robloxEntry.command.includes('--auto-install-plugin'), 'Roblox instala o plugin do Studio')
+  const builtins = mcp.mcpBuiltinServers({ nodePath: 'C:\\app.exe', visionScript: 'C:\\v.mjs', outputDir: 'C:\\out' })
+  equal(builtins.map((item) => item.id), [mcp.MCP_BROWSER_ID, mcp.MCP_VISION_ID], 'servidores embutidos: navegador e visão')
+  ok(builtins.every((item) => item.builtin && item.enabled), 'embutidos são protegidos e ativos por defeito')
+  ok(builtins[0].command.includes('--headless') && builtins[0].command.includes('omit'), 'navegador sem janelas e sem imagem no modelo')
+  ok(!mcp.MCP_CATALOG.some((entry) => entry.id === 'playwright'), 'Playwright não duplica o servidor embutido')
   const localEntry = mcp.toEngineMcpEntry(
     mcp.normalizeMcpServer({
       name: 'Meu MCP',
