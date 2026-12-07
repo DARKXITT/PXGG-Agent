@@ -1,0 +1,92 @@
+{
+  "name": "pxgg-agent",
+  "version": "1.0.4",
+  "description": "PXGG Agent — desktop coding agent built on the OpenCode engine",
+  "main": "./out/main/index.js",
+  "author": "PXGG",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "node scripts/test.mjs",
+    "setup-cli": "node scripts/setup-cli.mjs",
+    "auth:email": "node scripts/configure-auth-email.mjs",
+    "dist": "electron-vite build && electron-builder"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "@tanstack/react-virtual": "^3.14.29",
+    "electron-updater": "^6.3.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.21.5",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.19"
+  },
+  "build": {
+    "appId": "ai.pxgg.agent",
+    "productName": "PXGG Agent",
+    "publish": {
+      "provider": "github",
+      "owner": "DARKXITT",
+      "repo": "PXGG-Agent",
+      "releaseType": "release"
+    },
+    "artifactName": "PXGG-Agent-Setup.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PXGG Agent"
+    },
+    "portable": {
+      "artifactName": "PXGG-Agent-Portable.exe"
+    }
+  }
+}
