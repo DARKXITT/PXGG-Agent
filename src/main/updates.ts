@@ -284,10 +284,11 @@ export function installUpdate(): UpdateCheck {
       message: 'A atualização ainda não foi transferida.'
     })
   }
-  const next = publish({ ...lastUpdate, message: 'A instalar e a reiniciar a app…' })
+  const next = publish({ ...lastUpdate, message: 'A instalar a atualização e a reabrir a app…' })
   setTimeout(() => {
     try {
-      autoUpdater.quitAndInstall(false, true)
+      // Instalação silenciosa (/S): atualiza no sítio onde a app está instalada, sem o assistente.
+      autoUpdater.quitAndInstall(true, true)
     } catch (error) {
       publish({
         state: 'error',
