@@ -127,7 +127,7 @@ npm run dist -- --publish always      # build + release no GitHub (DARKXITT/PXGG
 
 O `electron-builder` cria o release (por exemplo `v1.0.9`) com o instalador, o portátil, o `latest.yml` e o `.blockmap` — é esse feed que a app lê. Sem `GH_TOKEN`, `npm run dist` gera os executáveis em `release/` e não publica nada.
 
-Existe também um workflow para GitHub Actions em [`.github/workflows/release.yml`](.github/workflows/release.yml), que compila e publica ao empurrar uma tag `v*`. Para o usar, o repositório tem de ter o workflow no `main` — o GitHub só aceita ficheiros de workflow de tokens com o escopo **Workflow**.
+A publicação é **local**: o motor do OpenCode (`resources/opencode-cli.exe`) não vai para o git, por isso o instalador tem de ser gerado nesta máquina, com `npm run setup-cli && npm run dist -- --publish always`. O workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) só corre manualmente e verifica typecheck, testes e build; não publica nada.
 
 A assinatura de código não pode ser gerada pelo repositório sem um certificado Windows. Para assinar o instalador e o executável, define antes do `npm run dist`:
 
