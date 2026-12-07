@@ -48,7 +48,7 @@ Em **Servidores MCP** (barra lateral, paleta de comandos ou no rodapé do painel
 
 - **Loja** — categorias prontas. **Criar jogos** traz o *Roblox Studio* (`@chrrxs/robloxstudio-mcp`, com instalação automática do plugin do Studio) e a versão só de leitura (`robloxstudio-mcp-inspector`, não uses as duas ao mesmo tempo). Requer Node.js e o Roblox Studio; depois de ligar, reinicia o Studio e confirma que o plugin mostra **Connected**.
 - **Os meus servidores** — liga e desliga cada servidor, vê o estado (`Ligado`, `A ligar`, `Falhou`, `Desligado`) e o erro dado pelo motor, edita ou remove.
-- **Outros servidores** — qualquer MCP funciona: local (stdio) com `npx -y pacote@latest` e variáveis de ambiente `CHAVE=valor`, ou remoto (HTTP) com URL e headers, por exemplo `Authorization=Bearer …`. Os da Loja estão em *Utilidades* (ficheiros, memória, GitHub, Brave, Playwright, Context7), mas podes adicionar qualquer outro à mão.
+- **Outros servidores** — qualquer MCP funciona: local (stdio) com `npx -y pacote@latest` e variáveis de ambiente `CHAVE=valor`, ou remoto (HTTP) com URL e headers, por exemplo `Authorization=Bearer …`. Os da Loja estão em *Utilidades* (ficheiros, memória, GitHub, Brave, Context7), mas podes adicionar qualquer outro à mão. Dois servidores vêm **embutidos** e não se editam: *Navegador* (Playwright com Edge em modo headless) e *Visão* (analisa screenshots). Juntos deixam o modelo abrir uma app ou página, tirar screenshots, analisá-los e corrigir o código em ciclo.
 
 
 ## Permissões de ferramentas
