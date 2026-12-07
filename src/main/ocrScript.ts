@@ -1,0 +1,45 @@
+/**
+ * Script do Windows PowerShell 5.1. O OCR do Windows vive no WinRT; o
+ * PowerShell 7 não consegue carregá-lo, por isso o processo principal chama
+ * sempre powershell.exe (5.1) e não o pwsh.
+ */
+export const OCR_SCRIPT = [
+  'param([string]$Path)',
+  "$ErrorActionPreference = 'Stop'",
+  '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)',
+  '$OutputEncoding = [Console]::OutputEncoding',
+  'Add-Type -AssemblyName System.Runtime.WindowsRuntime',
+  '$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType=WindowsRuntime]',
+  '$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Foundation, ContentType=WindowsRuntime]',
+  '$null = [Windows.Storage.StorageFile, Windows.Foundation, ContentType=WindowsRuntime]',
+  'function Await($op, $type) {',
+  "  $m = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } | Select-Object -First 1",
+  '  if (-not $m) { throw "Método AsTask indisponível." }',
+  '  $t = $m.MakeGenericMethod($type).Invoke($null, @($op))',
+  '  $t.Wait(-1) | Out-Null',
+  '  $t.Result',
+  '}',
+  '$file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($Path)) ([Windows.Storage.StorageFile])',
+  '$stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])',
+  '$decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])',
+  '$bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])',
+  '$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()',
+  'if (-not $engine) {',
+  '  $langs = [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages',
+  '  if ($langs.Count -gt 0) {',
+  '    $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($langs[0])',
+  '  }',
+  '}',
+  'if (-not $engine) { throw "O OCR do Windows não tem nenhum idioma instalado." }',
+  '$result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])',
+  'foreach ($line in $result.Lines) {',
+  '  $words = @($line.Words)',
+  '  if ($words.Count -eq 0) { continue }',
+  '  $indent = [int][Math]::Floor($words[0].BoundingRect.X / 9)',
+  '  if ($indent -lt 0) { $indent = 0 }',
+  '  if ($indent -gt 24) { $indent = 24 }',
+  '  $prefix = " " * $indent',
+  '  $text = ($words | ForEach-Object { $_.Text }) -join " "',
+  '  Write-Output ($prefix + $text)',
+  '}'
+].join("\n")

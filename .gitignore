@@ -1,0 +1,15 @@
+node_modules/
+out/
+release/
+.env
+.env.*
+!.env.example
+resources/opencode-cli.exe
+resources/opencode-cli
+resources/opencode-cli.version
+*.log
+.DS_Store
+*.tsbuildinfo
+PXGG-Agent-Setup.exe
+PXGG-Agent-Portable.exe
+.tmp-*

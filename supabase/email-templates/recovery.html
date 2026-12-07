@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Redefinir palavra-passe — PXGG</title>
+  </head>
+  <body style="margin:0;padding:0;background:#07110c;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+      Pedido para redefinir a palavra-passe da tua conta PXGG.
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#07110c;">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;background:#0d1b14;border:1px solid #1e3a2b;border-radius:18px;overflow:hidden;">
+            <tr>
+              <td style="padding:28px 32px 0 32px;">
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;letter-spacing:2.4px;font-weight:700;color:#57e6a1;">
+                  PXGG <span style="color:#527063;font-weight:600;">/ MODHUB</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 32px 8px 32px;">
+                <h1 style="margin:0 0 16px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:30px;line-height:36px;letter-spacing:-0.6px;color:#f2fff8;font-weight:750;">
+                  Redefinir<br />palavra-passe
+                </h1>
+                <p style="margin:0 0 14px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#b8d2c4;">
+                  Recebemos um pedido para alterar a palavra-passe da conta
+                  <strong style="color:#e8fff3;font-weight:650;">{{ .Email }}</strong>.
+                </p>
+                <p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#b8d2c4;">
+                  Clica no botão abaixo para escolher uma nova. O link é válido durante 60 minutos e só pode ser usado uma vez.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:12px 32px 28px 32px;">
+                <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 22px;border-radius:10px;background:#57e6a1;color:#04110a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:750;text-decoration:none;">
+                  Criar nova palavra-passe&nbsp;&nbsp;→
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0 32px 28px 32px;">
+                <div style="border-top:1px solid #1e3a2b;padding-top:20px;">
+                  <p style="margin:0 0 8px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:19px;color:#7e9a8b;">
+                    Se o botão não abrir, copia este endereço para o navegador:
+                  </p>
+                  <p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:19px;color:#9fc7b3;word-break:break-all;">
+                    {{ .ConfirmationURL }}
+                  </p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 32px 22px 32px;background:#09140f;border-top:1px solid #1e3a2b;">
+                <p style="margin:0 0 10px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:19px;color:#8ea99b;">
+                  Não pediste esta alteração? Ignora este email. A tua palavra-passe atual continua válida.
+                </p>
+                <p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:18px;color:#5f7d6d;">
+                  PXGG · acesso restrito · <a href="{{ .SiteURL }}" style="color:#57e6a1;text-decoration:none;">modhub</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:18px 0 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:18px;color:#4e6a5c;text-align:center;">
+            Email automático. Não respondas a esta mensagem.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
