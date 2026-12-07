@@ -10,6 +10,8 @@ resources/opencode-cli.version
 *.log
 .DS_Store
 *.tsbuildinfo
-PXGG-Agent-Setup.exe
-PXGG-Agent-Portable.exe
+
+# executáveis prontos a instalar (vão para o GitHub Releases, não para o git)
+installers/
+dist/
 .tmp-*
