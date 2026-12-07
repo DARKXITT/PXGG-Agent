@@ -9,7 +9,8 @@
     "resolveJsonModule": true,
     "types": ["node", "electron-vite/node"],
     "composite": true,
-    "noEmit": true
+    "noEmit": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsconfig.node.tsbuildinfo"
   },
   "include": ["src/main/**/*", "src/preload/**/*", "src/shared/**/*", "electron.vite.config.ts"]
 }

@@ -11,7 +11,8 @@
     "baseUrl": ".",
     "paths": { "@/*": ["src/renderer/src/*"] },
     "composite": true,
-    "noEmit": true
+    "noEmit": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsconfig.web.tsbuildinfo"
   },
   "include": ["src/renderer/src/**/*", "src/preload/index.d.ts", "src/shared/**/*"]
 }
