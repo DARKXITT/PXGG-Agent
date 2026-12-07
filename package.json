@@ -1,6 +1,6 @@
 {
   "name": "pxgg-agent",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "PXGG Agent — desktop coding agent built on the OpenCode engine",
   "main": "./out/main/index.js",
   "author": "PXGG",
