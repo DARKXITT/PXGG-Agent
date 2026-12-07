@@ -116,16 +116,18 @@ As versões são publicadas como **GitHub Releases** do repositório `DARKXITT/P
 
 A verificação automática não interrompe o trabalho: só aparece um aviso quando existe uma versão mais recente, e nada é transferido nem instalado sem um clique. Podes desligá-la em **Definições → Atualizações**.
 
-Para publicar uma versão nova basta criar a tag e empurrá-la — o workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) compila no GitHub Actions e publica o instalador, o portátil e os ficheiros do feed no release:
+Para publicar uma versão nova:
 
 ```bash
-npm version patch            # atualiza package.json e package-lock.json
-$env:GH_TOKEN = 'ghp_…'      # token com permissão de repo
-npm run dist -- --publish always   # build local + release no GitHub (opcional)
-git push origin main && git push origin v1.0.5
+npm version patch                     # atualiza package.json e package-lock.json
+$env:GH_TOKEN = 'github_pat_…'        # token com acesso ao repositório
+$env:ELECTRON_RUN_AS_NODE = $null     # o electron-builder falha com esta variável herdada
+npm run dist -- --publish always      # build + release no GitHub (DARKXITT/PXGG-Agent)
 ```
 
-Sem `GH_TOKEN`, `npm run dist` gera os executáveis em `release/` sem publicar nada.
+O `electron-builder` cria o release `v1.0.5` com o instalador, o portátil, o `latest.yml` e o `.blockmap` — é esse feed que a app lê. Sem `GH_TOKEN`, `npm run dist` gera os executáveis em `release/` e não publica nada.
+
+Existe também um workflow para GitHub Actions em [`.github/workflows/release.yml`](.github/workflows/release.yml), que compila e publica ao empurrar uma tag `v*`. Para o usar, o repositório tem de ter o workflow no `main` — o GitHub só aceita ficheiros de workflow de tokens com o escopo **Workflow**.
 
 A assinatura de código não pode ser gerada pelo repositório sem um certificado Windows. Para assinar o instalador e o executável, define antes do `npm run dist`:
 
