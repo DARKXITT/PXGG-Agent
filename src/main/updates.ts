@@ -247,14 +247,24 @@ export async function downloadUpdate(): Promise<UpdateCheck> {
     progress: 0,
     message: 'A preparar a transferência…'
   })
-  void autoUpdater.downloadUpdate().catch((error) => {
-    publish({
-      state: 'error',
-      currentVersion: version,
-      latestVersion: next.latestVersion,
-      message: `Não foi possível transferir: ${String(error).slice(0, 220)}`
-    })
-  })
+  void (async () => {
+    try {
+      // A versão vem da API do GitHub; o electron-updater só conhece o feed depois de
+      // ler o latest.yml, e sem isso downloadUpdate() falha com "Please check update first".
+      autoUpdater.autoDownload = false
+      await autoUpdater.checkForUpdates()
+      await autoUpdater.downloadUpdate()
+    } catch (error) {
+      // O listener 'error' do autoUpdater já publica a falha com o mesmo texto.
+      if (lastUpdate?.state === 'error') return
+      publish({
+        state: 'error',
+        currentVersion: version,
+        latestVersion: next.latestVersion,
+        message: `Não foi possível transferir: ${String(error).slice(0, 220)}`
+      })
+    }
+  })()
   return next
 }
 
